@@ -1,7 +1,7 @@
-@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(/ajmvg-website/assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-display:swap;src:url(/ajmvg-website/assets/fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2")}
-@font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(/ajmvg-website/assets/fonts/jost-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(/ajmvg-website/assets/fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/jost-latin-500-normal.woff2) format("woff2")}
 :root{
   --graphite:#2A2A2D;
   --graphite-2:#1F1F22;
@@ -40,7 +40,7 @@ a{color:inherit}
 .hero{background:var(--graphite);color:var(--bone);position:relative;overflow:hidden}
 .hero.has-img{background:#111 center/cover no-repeat}
 .hero.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,22,.78) 0%,rgba(20,20,22,.45) 60%,rgba(20,20,22,.25) 100%)}
-.hero::after{content:"";position:absolute;inset:0;background:url(/ajmvg-website/assets/img/hero-contours.svg) right center/cover no-repeat;opacity:.28;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:url(/assets/img/hero-contours.svg) right center/cover no-repeat;opacity:.28;pointer-events:none}
 .hero .wrap{position:relative;z-index:1;padding-top:150px;padding-bottom:150px}
 .hero h1{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(44px,6vw,78px);line-height:1.04;margin:0 0 18px;letter-spacing:.005em}
 .hero .lede{font-size:clamp(14px,1.5vw,16px);letter-spacing:.32em;text-transform:uppercase;color:var(--silver);margin:0 0 36px}
