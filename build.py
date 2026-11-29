@@ -461,6 +461,19 @@ def write(path, title, description, body, section="", og_type="website", jsonld=
     return path
 
 
+def apply_base(root):
+    """Prefix root-relative links when the site is served from a sub-path (preview only)."""
+    base = CFG.get("base_path", "").rstrip("/")
+    if not base:
+        return
+    for f in root.rglob("*"):
+        if f.suffix in (".html", ".css"):
+            t = f.read_text(encoding="utf-8")
+            for a in ('href="/', 'src="/', 'url=/', 'url(/'):
+                t = t.replace(a, a[:-1] + base + "/")
+            f.write_text(t, encoding="utf-8")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -512,6 +525,7 @@ def main():
     if CFG.get("custom_domain"):
         (OUT / "CNAME").write_text(CFG["custom_domain"] + "\n")
     (OUT / ".nojekyll").write_text("")
+    apply_base(OUT)
     print(f"Built {len(urls)} pages, {len(posts)} posts -> {OUT}")
 
 
