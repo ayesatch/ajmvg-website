@@ -81,6 +81,7 @@ blockquote.thesis{font-family:var(--serif);font-style:italic;font-weight:500;fon
 .card .logo{height:64px;display:flex;align-items:center;margin-bottom:28px}
 .card .logo img{max-height:56px;width:auto}
 .card p{margin:0 0 18px;color:var(--muted)}
+.card .visit{align-self:flex-start;margin-top:22px}
 .card .meta{margin-top:auto;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
 .service-cta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule)}
 .service-cta a{display:block;text-decoration:none;padding:36px 32px 36px 0;border-bottom:1px solid var(--rule)}
