@@ -509,7 +509,8 @@ def main():
     sm.append("</urlset>")
     (OUT / "sitemap.xml").write_text("\n".join(sm))
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    (OUT / "CNAME").write_text("ajmventuregroup.com\n")
+    if CFG.get("custom_domain"):
+        (OUT / "CNAME").write_text(CFG["custom_domain"] + "\n")
     (OUT / ".nojekyll").write_text("")
     print(f"Built {len(urls)} pages, {len(posts)} posts -> {OUT}")
 
