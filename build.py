@@ -481,6 +481,9 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
+    if (ROOT / "static").exists():
+        for f in (ROOT / "static").iterdir():
+            shutil.copy(f, OUT / f.name)
     posts = load_posts()
     urls = []
     org = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": NAME,
