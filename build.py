@@ -409,10 +409,16 @@ def load_posts():
 def render_post(p):
     body = markdown.markdown(p["body_md"], extensions=["tables", "attr_list"])
     dstr = p["date"].strftime("%A, %B %-d, %Y") if p["series"] == "daily-brief" else p["date"].strftime("%B %Y")
-    return band(html.escape(p["title"]), SERIES[p["series"]]["name"]) + f"""
+    series_name = SERIES[p["series"]]["name"]
+    # The band's eyebrow already names the series, so don't repeat it in the heading.
+    shown = p["title"]
+    if shown.lower().startswith(series_name.lower() + ":"):
+        shown = shown[len(series_name) + 1:].strip()
+    byline = "AJM Venture Group" if shown == dstr else f"{dstr} &middot; AJM Venture Group"
+    return band(html.escape(shown), series_name) + f"""
 <section class="block"><div class="wrap">
 <article class="pub">
-<p class="byline">{dstr} &middot; AJM Venture Group</p>
+<p class="byline">{byline}</p>
 {body}
 <p class="disclaimer">{DISCLAIMER}</p>
 <p style="margin-top:28px"><a class="more" href="/insights/{p['series']}/">More from {SERIES[p['series']]['name']}</a></p>
@@ -509,7 +515,9 @@ def main():
                          "author": {"@type": "Organization", "name": NAME},
                          "publisher": {"@type": "Organization", "name": NAME},
                          "mainEntityOfPage": SITE + p["path"]})
-        urls.append(write(p["path"], f"{p['title']} | {SERIES[p['series']]['name']}", p["description"], render_post(p), "/insights/", "article", ld))
+        sname = SERIES[p['series']]['name']
+        ptitle = p['title'] if p['title'].lower().startswith(sname.lower()) else f"{p['title']} | {sname}"
+        urls.append(write(p["path"], f"{ptitle} | AJM Venture Group", p["description"], render_post(p), "/insights/", "article", ld))
     briefs = latest_pubs([p for p in posts if p["series"] == "daily-brief"], 1)
     if briefs:
         d = OUT / "insights" / "daily-brief" / "latest"
