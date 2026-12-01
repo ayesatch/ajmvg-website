@@ -410,12 +410,11 @@ def render_post(p):
     body = markdown.markdown(p["body_md"], extensions=["tables", "attr_list"])
     dstr = p["date"].strftime("%A, %B %-d, %Y") if p["series"] == "daily-brief" else p["date"].strftime("%B %Y")
     series_name = SERIES[p["series"]]["name"]
-    # The band's eyebrow already names the series, so don't repeat it in the heading.
+    # When the title already names the series, show it as the heading with no small label above it.
     shown = p["title"]
-    if shown.lower().startswith(series_name.lower() + ":"):
-        shown = shown[len(series_name) + 1:].strip()
-    byline = "AJM Venture Group" if shown == dstr else f"{dstr} &middot; AJM Venture Group"
-    return band(html.escape(shown), series_name) + f"""
+    eyebrow = "" if shown.lower().startswith(series_name.lower()) else series_name
+    byline = "AJM Venture Group" if dstr.lower() in shown.lower() else f"{dstr} &middot; AJM Venture Group"
+    return band(html.escape(shown), eyebrow) + f"""
 <section class="block"><div class="wrap">
 <article class="pub">
 <p class="byline">{byline}</p>
