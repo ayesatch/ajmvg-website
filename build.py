@@ -417,7 +417,7 @@ def render_post(p):
     heading = html.escape(shown)
     if not eyebrow and ":" in shown:
         first, rest = shown.split(":", 1)
-        heading = f"{html.escape(first.strip())}<br>{html.escape(rest.strip())}"
+        heading = f'{html.escape(first.strip())}<br><span style="font-size:.68em">{html.escape(rest.strip())}</span>'
     return band(heading, eyebrow) + f"""
 <section class="block"><div class="wrap">
 <article class="pub">
