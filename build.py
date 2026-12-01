@@ -414,7 +414,11 @@ def render_post(p):
     shown = p["title"]
     eyebrow = "" if shown.lower().startswith(series_name.lower()) else series_name
     byline = "AJM Venture Group" if dstr.lower() in shown.lower() else f"{dstr} &middot; AJM Venture Group"
-    return band(html.escape(shown), eyebrow) + f"""
+    heading = html.escape(shown)
+    if not eyebrow and ":" in shown:
+        first, rest = shown.split(":", 1)
+        heading = f"{html.escape(first.strip())}<br>{html.escape(rest.strip())}"
+    return band(heading, eyebrow) + f"""
 <section class="block"><div class="wrap">
 <article class="pub">
 <p class="byline">{byline}</p>
