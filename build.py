@@ -62,6 +62,10 @@ SERIES = {
         "name": "AJMVG Daily Brief",
         "blurb": "A short daily read on the day's market moves and economic data, published after the US close.",
     },
+    "how-markets-connect": {
+        "name": "How Markets Connect",
+        "blurb": "Short explainers on how rates, currencies, commodities, credit and equities affect one another, and what to watch.",
+    },
 }
 
 DISCLAIMER = (
@@ -433,6 +437,14 @@ def render_post(p):
 def page_insights(posts):
     mm = latest_pubs([p for p in posts if p["series"] == "macro-monitor"], 12)
     db = latest_pubs([p for p in posts if p["series"] == "daily-brief"], 5)
+    hm = latest_pubs([p for p in posts if p["series"] == "how-markets-connect"], 6)
+    hm_section = "" if not hm else f"""<section class="block"><div class="wrap">
+  <h2>{SERIES['how-markets-connect']['name']}</h2>
+  <p style="color:var(--muted);max-width:720px;margin:0 0 32px">{SERIES['how-markets-connect']['blurb']}</p>
+  {pub_list(hm)}
+  <p style="margin-top:28px"><a class="more" href="/insights/how-markets-connect/">All Explainers</a></p>
+</div></section>
+"""
     return band("Insights", "", "Research and commentary on the economic and market conditions that affect transactions, company finance and fund formation.") + f"""
 <section class="block"><div class="wrap">
   <h2>{SERIES['macro-monitor']['name']}</h2>
@@ -445,7 +457,7 @@ def page_insights(posts):
   {pub_list(db)}
   <p style="margin-top:28px"><a class="more" href="/insights/daily-brief/">Daily Brief Archive</a></p>
 </div></section>
-"""
+{hm_section}"""
 
 
 def page_series(series, posts):
@@ -508,6 +520,8 @@ def main():
     urls.append(write("/contact/", "Contact | AJM Venture Group", "Contact AJM Venture Group about advisory, fund, CFO or investment inquiries.", page_contact(), "/contact/"))
     urls.append(write("/insights/", "Insights | AJM Venture Group", "The AJMVG Macro Monitor and Daily Brief: research on economic and market conditions for transactions, company finance and fund formation.", page_insights(posts), "/insights/"))
     for s in SERIES:
+        if s == "how-markets-connect" and not any(p["series"] == s for p in posts):
+            continue
         urls.append(write(f"/insights/{s}/", f"{SERIES[s]['name']} | AJM Venture Group", SERIES[s]["blurb"], page_series(s, posts), "/insights/"))
         img = ROOT / "content" / "insights" / s / "img"
         if img.exists():
