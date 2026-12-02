@@ -303,7 +303,7 @@ def page_philosophy():
   <div class="cols">
     <div class="col"><h3>Investment Structure</h3>{ul(["Stage: Pre-Seed to Seed", "Check Size: $10,000 – $100,000", "Board Seat or Operating Role (Where Applicable)", "SAFE, Convertible Note or Priced Equity", "FAST Agreement Alongside Investment"])}</div>
     <div class="col"><h3>Investment Criteria</h3>{ul(["Committed Founding Team With Domain Experience", "Proprietary Technology &amp; Intellectual Property", "Clear Path to Revenue &amp; Sound Unit Economics", "Access to Tax Incentives, Credits or Non-Dilutive Funding", "Specialized Regulatory Environment"])}</div>
-    <div class="col"><h3>Industries of Focus</h3>{ul(["Healthcare &amp; Life Sciences", "Climate &amp; Clean Infrastructure", "Advanced Materials &amp; Industrial Products", "Consumer Products", "SaaS", "Transportation &amp; Utilities"])}</div>
+    <div class="col"><h3>Industries of Focus</h3>{ul(["Healthcare &amp; Life Sciences", "Climate &amp; Clean Infrastructure", "Advanced Materials &amp; Industrial Products", "Consumer Products", "Financial Services"])}</div>
   </div>
 </div></section>
 """
