@@ -98,6 +98,14 @@ blockquote.thesis{font-family:var(--serif);font-style:italic;font-weight:500;fon
 .pub-list .t{font-family:var(--serif);font-style:italic;font-weight:600;font-size:24px;line-height:1.25;display:block}
 .pub-list .d{color:var(--muted);font-size:15px;display:block;margin-top:6px}
 .pub-list a:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+details.month{border-top:1px solid var(--rule)}
+details.month:last-of-type{border-bottom:1px solid var(--rule)}
+details.month summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:26px}
+details.month summary::-webkit-details-marker{display:none}
+details.month summary::after{content:"+";font-family:var(--sans);font-style:normal;font-weight:400;font-size:22px;color:var(--muted);margin-left:16px}
+details.month[open] summary::after{content:"\2212"}
+details.month summary .count{margin-left:auto;font-family:var(--sans);font-style:normal;font-weight:400;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+details.month .pub-list{border-top:1px solid var(--rule);margin-bottom:12px}
 .empty{color:var(--muted);font-style:italic}
 article.pub{max-width:780px;margin:0 auto}
 article.pub .byline{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 36px}

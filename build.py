@@ -460,10 +460,29 @@ def page_insights(posts):
 {hm_section}"""
 
 
+def month_groups(items):
+    """Daily Brief archive: one collapsible group per month, newest month open."""
+    groups = []
+    for p in items:
+        key = p["date"].strftime("%B %Y")
+        if not groups or groups[-1][0] != key:
+            groups.append((key, []))
+        groups[-1][1].append(p)
+    out = []
+    for i, (label, ps) in enumerate(groups):
+        n = len(ps)
+        out.append(
+            f'<details class="month"{" open" if i == 0 else ""}><summary>{label}'
+            f'<span class="count">{n} brief{"s" if n != 1 else ""}</span></summary>{pub_list(ps)}</details>'
+        )
+    return "".join(out)
+
+
 def page_series(series, posts):
     items = latest_pubs([p for p in posts if p["series"] == series], 100000)
+    listing = month_groups(items) if series == "daily-brief" and items else pub_list(items)
     return band(SERIES[series]["name"], "Insights", SERIES[series]["blurb"]) + f"""
-<section class="block"><div class="wrap">{pub_list(items)}</div></section>
+<section class="block"><div class="wrap">{listing}</div></section>
 """
 
 
