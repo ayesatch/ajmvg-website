@@ -436,7 +436,7 @@ def render_post(p):
 
 def page_insights(posts):
     mm = latest_pubs([p for p in posts if p["series"] == "macro-monitor"], 12)
-    db = latest_pubs([p for p in posts if p["series"] == "daily-brief"], 5)
+    db = latest_pubs([p for p in posts if p["series"] == "daily-brief"], 1)
     hm = latest_pubs([p for p in posts if p["series"] == "how-markets-connect"], 6)
     hm_section = "" if not hm else f"""<section class="block"><div class="wrap">
   <h2>{SERIES['how-markets-connect']['name']}</h2>
