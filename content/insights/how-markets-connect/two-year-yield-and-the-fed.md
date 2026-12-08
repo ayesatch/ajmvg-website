@@ -1,6 +1,6 @@
 ---
 title: "Why the 2-Year Treasury Yield Moves Before the Fed Does"
-date: 2026-12-09
+date: 2026-12-08
 description: "The 2-year Treasury yield tracks where markets expect the Fed's policy rate to go, which is why it often moves months before the Fed acts."
 ---
 
