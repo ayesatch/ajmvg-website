@@ -437,12 +437,12 @@ def render_post(p):
 def page_insights(posts):
     mm = latest_pubs([p for p in posts if p["series"] == "macro-monitor"], 12)
     db = latest_pubs([p for p in posts if p["series"] == "daily-brief"], 1)
-    hm = latest_pubs([p for p in posts if p["series"] == "how-markets-connect"], 6)
+    hm = latest_pubs([p for p in posts if p["series"] == "how-markets-connect"], 1)
     hm_section = "" if not hm else f"""<section class="block"><div class="wrap">
   <h2>{SERIES['how-markets-connect']['name']}</h2>
   <p style="color:var(--muted);max-width:720px;margin:0 0 32px">{SERIES['how-markets-connect']['blurb']}</p>
   {pub_list(hm)}
-  <p style="margin-top:28px"><a class="more" href="/insights/how-markets-connect/">All Explainers</a></p>
+  <p style="margin-top:28px"><a class="more" href="/insights/how-markets-connect/">Explainer Archive</a></p>
 </div></section>
 """
     return band("Insights", "", "Research and commentary on the economic and market conditions that affect transactions, company finance and fund formation.") + f"""
