@@ -435,7 +435,7 @@ def render_post(p):
 
 
 def page_insights(posts):
-    mm = latest_pubs([p for p in posts if p["series"] == "macro-monitor"], 12)
+    mm = latest_pubs([p for p in posts if p["series"] == "macro-monitor"], 1)
     db = latest_pubs([p for p in posts if p["series"] == "daily-brief"], 1)
     hm = latest_pubs([p for p in posts if p["series"] == "how-markets-connect"], 1)
     hm_section = "" if not hm else f"""<section class="block"><div class="wrap">
@@ -450,6 +450,7 @@ def page_insights(posts):
   <h2>{SERIES['macro-monitor']['name']}</h2>
   <p style="color:var(--muted);max-width:720px;margin:0 0 32px">{SERIES['macro-monitor']['blurb']}</p>
   {pub_list(mm)}
+  <p style="margin-top:28px"><a class="more" href="/insights/macro-monitor/">Macro Monitor Archive</a></p>
 </div></section>
 <section class="block alt"><div class="wrap">
   <h2>{SERIES['daily-brief']['name']}</h2>
